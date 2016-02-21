@@ -1,1 +1,23 @@
-Welcome to the docker-redmine-auth wiki!
+# Welcome to the docker-redmine-auth!
+
+Docker registry v2 has a nice API authenticate against external auth providers. But for now there is no (public?) provider implementation using a [Redmine](http://redmine.org) installation as source.
+
+# Installation & Usage
+## Requirements
+
+1. a server certificate with a public and private key pair
+1. a working redmine service installation. You don't need access as administrator to this!
+1. if not running from [prebuild docker container](https://hub.docker.com/r/elektritter/dockerregistry-redmine-auth/) a working rails4 environment.
+
+## Installation from source
+
+1. Clone the repository
+1. I prefer using [RVM](http://rvm.io/), in this case copy `.ruby-version.example` to `.ruby-version` and ensure RVM loads the correct environment. Of course you may set it to a ruby version you prefer as long it is ruby 2.x
+1. Run `bundle install`
+1. Copy `config/settings.yml.example` to `config/settings.yml` and edit settings. Very important: Use correct `docker_issuer` value! It must match issuer in ssl-certificate and [issuer entry in docker-registry config file](https://docs.docker.com/registry/configuration/#token). Ensure you use the correct ssl-certificate and keys. Key must contain both public and private part!
+1. Run `RAILS_ENV=production bundle exec rake db:migrate`
+1. Start with `RAILS_ENV=production rails s`.
+
+You should access this service via ssl only! Even with [builtin ssl-support](http://www.railway.at/2013/02/12/using-ssl-in-your-local-rails-environment/) or via reverse-proxy setting of nginx or apache.
+
+## Using prebuild docker image
