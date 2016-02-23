@@ -26,7 +26,7 @@ Take a look into the `docker-compose.yml` or download it and modify it for your 
 
 ## Testing
 
-Connect with a RESTfull client (for instance `Advanced restclient` in google chrome) to `https://example.org/auth` or `https://example.org/auth.json`. (replace example.org with your own servername) Simple webbrowser will work, too. Now you're asked for a credentials - use your redmine server login of the server you configured.  
+Connect with a RESTfull client (for instance `Advanced restclient` in google chrome) to `https://example.org/auth` or `https://example.org/auth.json`. (replace example.org with your own servername) Simple webbrowser will work, too. Now you're asked for a credentials - use your redmine server login of the server you configured. Login may be your redmine API token, too. In this case use the Redmine-API-Token as username and some characters as password.
 
 If login successfull you should get a result like
 
