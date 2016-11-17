@@ -31,3 +31,26 @@ Connect with a RESTfull client (for instance `Advanced restclient` in google chr
 If login successfull you should get a result like
 
     {"token":"eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiI .... aMW9aphXNKhtg","expires_in":30,"issuer":"dockerauth"}
+
+# Pathmapping
+
+Base is always the namespace part of dockerimage. This part must match a project on authentication source. For avoiding problems the search is always case-sensitive!
+
+## Redmine auth
+
+You want clone the docker path `localhost:5000/serveme/servimage`
+
+Now we search in redmine for the project with the shortname `serveme` (the identifier). The credentials must match a user who
+
+1. is member of this project
+1. has at least read access
+
+Read access is identified by the access "Browse repository", write access by "Commit repository"
+
+## Gitlab auth
+
+Most cases gitlab projects have a more deeper path. You want to clone path `localhost:5000/mygroup/serveme/servimage`
+
+Now this service looks up for a gitlab project with the path with namespace, eg. for mygroup/serveme. If want using the _Name_ of project, the name must url-safe written in docker. 
+
+Due the deeper path of gitlab projects it will never overlap with redmine project names. Eg. `mygroup/serveme` will never match to `mygroup`
