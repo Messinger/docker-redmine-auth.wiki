@@ -71,7 +71,7 @@ example:
 
 ## admin_users
 
-Simple admin user who may push/pull all repositories and uses catalog in browsing. This must be a user of redmine or gitlab - at this time I'll make no difference between.
+Simple admin user who may push/pull all repositories and uses catalog in browsing. This must be a user of redmine or gitlab - at this time I'll make no difference between. This user must not be an admin of redmine or gitlab installation!
 
     admin_users:
       format: list
