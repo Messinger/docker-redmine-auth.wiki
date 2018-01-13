@@ -6,8 +6,15 @@ Docker registry v2 has a nice API authenticate against external auth providers. 
 ## Requirements
 
 1. a server certificate with a public and private key pair
-1. a working redmine service installation. You don't need access as administrator to this!
+1. a working redmine service installation or gitlab. You don't need access as administrator to this! 
 1. if not running from [prebuild docker container](https://hub.docker.com/r/elektritter/dockerregistry-redmine-auth/) a working rails4 environment.
+
+## User / Password
+
+1. If authenticating against redmine, you may use username/password. 
+1. If authenticating against gitlab, you must use a private token with api-access. The given username is ignored or may be empty (the docker-repository wants a username and send it to the authenticator)
+
+Username/Password auth with gitlab isn't possible anymore.
 
 ## Installation from source
 
